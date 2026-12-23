@@ -19,6 +19,7 @@ public final class KatanaCombat implements ModInitializer {
         ModComponents.register();
         ModItems.register();
         ModForges.register();
+        ModEntities.register();
         ModAttachments.register();
         SheathTracker.register();
         KatanaActions.register();

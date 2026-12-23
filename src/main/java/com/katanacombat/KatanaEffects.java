@@ -18,7 +18,7 @@ public final class KatanaEffects {
     public static void slash(ServerLevel level, ServerPlayer player, KatanaType type, double radius, int points) {
         ParticleOptions accent = switch (type) {
             case SAMURAI, DIVINE -> ParticleTypes.END_ROD;
-            case DEMONIC -> ParticleTypes.SMOKE;
+            case DEMONIC, FALLEN -> ParticleTypes.SMOKE;
             case FROST -> ParticleTypes.SNOWFLAKE;
             case THUNDER, CYBER -> ParticleTypes.ELECTRIC_SPARK;
         };

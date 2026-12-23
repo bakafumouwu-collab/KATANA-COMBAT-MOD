@@ -26,5 +26,9 @@
   "item.katana_combat.frost_katana": "Ледяная катана",
   "item.katana_combat.thunder_katana": "Грозовая катана",
   "item.katana_combat.divine_katana": "Божественная катана",
-  "item.katana_combat.cyber_katana": "Кибернетическая катана"
+  "item.katana_combat.cyber_katana": "Кибернетическая катана",
+  "item.katana_combat.fallen_katana": "Катана Падшего самурая",
+  "entity.katana_combat.fallen_samurai": "Падший самурай",
+  "item.katana_combat.fallen_samurai_spawn_egg": "Яйцо призыва Падшего самурая",
+  "message.katana_combat.fallen_appears": "Падший самурай вышел на охоту..."
 }

@@ -26,5 +26,9 @@
   "item.katana_combat.frost_katana": "Frost Katana",
   "item.katana_combat.thunder_katana": "Thunder Katana",
   "item.katana_combat.divine_katana": "Divine Katana",
-  "item.katana_combat.cyber_katana": "Cyber Katana"
+  "item.katana_combat.cyber_katana": "Cyber Katana",
+  "item.katana_combat.fallen_katana": "Fallen Katana",
+  "entity.katana_combat.fallen_samurai": "Fallen Samurai",
+  "item.katana_combat.fallen_samurai_spawn_egg": "Fallen Samurai Spawn Egg",
+  "message.katana_combat.fallen_appears": "The Fallen Samurai is hunting..."
 }

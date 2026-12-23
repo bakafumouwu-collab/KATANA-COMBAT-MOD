@@ -55,6 +55,7 @@ public final class ForgeRecipes {
             case THUNDER -> Items.COPPER_INGOT;
             case DIVINE -> Items.GOLD_INGOT;
             case CYBER -> Items.REDSTONE;
+            case FALLEN -> Items.NETHERITE_SCRAP;
             case SAMURAI -> throw new IllegalStateException();
         };
         return List.of(steel, cost(theme, 1 << level));

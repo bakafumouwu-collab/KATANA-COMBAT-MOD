@@ -77,6 +77,11 @@ public final class KatanaActions {
                 play(katana, player, level, stack, "slash");
                 KatanaEffects.slash(level, player, katana.type, 3.0, 11 + 4 * rank);
                 special(level, player, katana.type, rank);
+                if (katana.type == KatanaType.FALLEN) {   // особая атака катаны Падшего: рывок вперёд
+                    Vec3 dash = player.getLookAngle().multiply(1.2, 0.0, 1.2);
+                    player.push(dash.x, 0.15, dash.z);
+                    player.hurtMarked = true;
+                }
             }
             default -> {}
         }

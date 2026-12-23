@@ -15,6 +15,7 @@ STYLES = {
  "thunder": ((46,44,62),(150,100,235),((110,60,190),(30,28,40)),(120,110,140),(44,40,58),(32,28,46),(130,70,220),(180,120,255),(195,135,255)),
  "divine":  ((236,232,220),(255,248,214),((214,170,70),(244,240,228)),(232,190,78),(214,170,70),(240,236,224),(214,170,70),(255,232,150),(255,215,90)),
  "fallen":  ((150,156,170),(232,236,242),((190,36,50),(70,20,30)),(178,134,66),(36,30,38),(68,20,34),(190,36,50),(255,90,80),(255,45,45)),
+ "fallen":  ((150,156,170),(232,236,242),((190,36,50),(70,20,30)),(178,134,66),(36,30,38),(68,20,34),(190,36,50),(255,90,80),(255,45,45)),
  "cyber":   ((58,66,84),(70,230,255),((40,46,62),(20,22,32)),(150,160,182),(34,38,52),(26,30,44),(160,80,255),(80,225,255),(80,235,255)),
 }
 
@@ -120,6 +121,25 @@ def build(style):
     elif style in ("demonic", "thunder"):
         for i in (4, 6):
             sheath.append(box(round(curve(i) - 0.25, 3), Y0 + i * LEN, -0.7, 0.5, 1.2, 1.4, "glow"))
+
+    if style == "fallen":   # форма клинка и ножен из присланной модели fallen_katana / fallen_scabbard
+        def take(file, bone, mat, flip=False):
+            data = json.loads((ROOT / "tools/source" / file).read_text())
+            out = []
+            for b in data["minecraft:geometry"][0]["bones"]:
+                if b["name"] != bone: continue
+                for c in b["cubes"]:
+                    (x, y, z), (w, h, d) = c["origin"], c["size"]
+                    ny = 11 + (20 - (y + h)) if flip else (y + 2) * 1.5
+                    out.append(box(x * 0.75, ny, z * 0.75, w * 0.75, h if flip else h * 1.5, d * 0.75, mat))
+            return out
+        handle[:] = take("fallen_katana.geo.json", "pommel", "gold") + take("fallen_katana.geo.json", "handle", "wrap")
+        guard[:] = take("fallen_katana.geo.json", "guard", "gold")
+        blade[:] = take("fallen_katana.geo.json", "blade", "steel")
+        blade.append(box(-0.15, 9.0, -0.45, 0.3, 20.0, 0.9, "glow"))  # алый дол
+        sheath[:] = (take("fallen_scabbard.geo.json", "saya", "lacquer", True)
+                     + take("fallen_scabbard.geo.json", "mouth", "gold", True)
+                     + take("fallen_scabbard.geo.json", "tip", "gold", True))
 
     # тонкий белый след: дуга позади клинка
     trail = []
