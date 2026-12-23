@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NCN",
+    "RFE",
+    "NCN"
+  ],
+  "key": {
+    "N": "minecraft:netherite_ingot",
+    "C": "minecraft:crying_obsidian",
+    "R": "minecraft:blaze_rod",
+    "F": "katana_combat:basic_forge",
+    "E": "minecraft:echo_shard"
+  },
+  "result": {
+    "id": "katana_combat:demonic_forge"
+  }
+}

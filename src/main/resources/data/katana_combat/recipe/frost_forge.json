@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ADA",
+    "IFM",
+    "ADA"
+  ],
+  "key": {
+    "A": "minecraft:blue_ice",
+    "D": "minecraft:diamond",
+    "I": "minecraft:iron_block",
+    "F": "katana_combat:basic_forge",
+    "M": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "katana_combat:frost_forge"
+  }
+}

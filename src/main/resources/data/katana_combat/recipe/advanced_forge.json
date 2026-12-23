@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NCN",
+    "RFI",
+    "NBN"
+  ],
+  "key": {
+    "N": "minecraft:netherite_ingot",
+    "C": "minecraft:comparator",
+    "R": "minecraft:redstone",
+    "F": "katana_combat:basic_forge",
+    "I": "minecraft:iron_block",
+    "B": "minecraft:redstone_block"
+  },
+  "result": {
+    "id": "katana_combat:advanced_forge"
+  }
+}

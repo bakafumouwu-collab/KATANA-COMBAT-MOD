@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "IAB",
+    "BBF"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "A": "minecraft:anvil",
+    "B": "minecraft:stone_bricks",
+    "F": "minecraft:furnace"
+  },
+  "result": {
+    "id": "katana_combat:basic_forge"
+  }
+}
