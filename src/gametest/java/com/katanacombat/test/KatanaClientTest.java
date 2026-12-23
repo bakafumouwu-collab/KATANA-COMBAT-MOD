@@ -49,6 +49,21 @@ public class KatanaClientTest implements FabricClientGameTest {
             context.getInput().pressKey(options -> options.keyUse);
             context.waitTicks(30);
             context.takeScreenshot("6_forge_menu");
+
+            // босс и его катана. NoAI, чтобы стоял лицом к камере
+            context.runOnClient(client -> client.setScreen(null));
+            look(context, world, 180, 5);
+            context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
+            world.getServer().runCommand("execute at @p run summon katana_combat:fallen_samurai ~ ~ ~-4 {NoAI:1b,Rotation:[0f,0f]}");
+            context.waitTicks(60);
+            context.takeScreenshot("7_boss");
+            world.getServer().runCommand("execute at @p run tp @e[type=katana_combat:fallen_samurai] ~-1 ~ ~-4 -55 0");
+            context.waitTicks(30);
+            context.takeScreenshot("8_boss_side");
+            world.getServer().runCommand("kill @e[type=katana_combat:fallen_samurai]");
+            world.getServer().runCommand("item replace entity @a hotbar.0 with katana_combat:fallen_katana[katana_combat:drawn=true]");
+            context.waitTicks(30);
+            context.takeScreenshot("9_fallen_katana");
         }
     }
 

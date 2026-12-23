@@ -1,0 +1,18 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:has_component",
+    "component": "katana_combat:drawn",
+    "on_true": {
+      "type": "minecraft:special",
+      "base": "katana_combat:item/fallen_katana_base",
+      "model": {
+        "type": "geckolib:geckolib"
+      }
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "katana_combat:item/fallen_katana_sheathed"
+    }
+  }
+}
