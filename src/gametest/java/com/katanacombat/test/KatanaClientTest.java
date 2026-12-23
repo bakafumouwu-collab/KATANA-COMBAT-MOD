@@ -10,6 +10,11 @@ import org.lwjgl.glfw.GLFW;
 public class KatanaClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext context) {
+        // серверы сборки рисуют без видеокарты: маленькая дальность прорисовки, чтобы мир успел загрузиться
+        context.runOnClient(client -> {
+            client.options.renderDistance().set(3);
+            client.options.simulationDistance().set(5);
+        });
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
             world.getClientWorld().waitForChunksRender();
             world.getServer().runCommand("time set noon");
