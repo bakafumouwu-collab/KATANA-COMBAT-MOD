@@ -4,12 +4,18 @@
   "version": "${version}",
   "name": "Katana Combat Mod",
   "description": "Katanas with sheaths, animations and effects.",
-  "authors": ["Katana Combat Team"],
+  "authors": [
+    "Katana Combat Team"
+  ],
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.katanacombat.KatanaCombat"],
-    "client": ["com.katanacombat.client.KatanaCombatClient"]
+    "main": [
+      "com.katanacombat.KatanaCombat"
+    ],
+    "client": [
+      "com.katanacombat.client.KatanaCombatClient"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.18.0",
@@ -17,5 +23,11 @@
     "java": ">=21",
     "fabric-api": "*",
     "geckolib": ">=5.4.0"
-  }
+  },
+  "mixins": [
+    {
+      "config": "katana_combat.mixins.json",
+      "environment": "client"
+    }
+  ]
 }

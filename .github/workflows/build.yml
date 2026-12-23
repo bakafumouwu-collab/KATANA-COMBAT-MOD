@@ -24,3 +24,16 @@ jobs:
           grep -E 'Done \(|Katana|katana|ERROR|Exception|Caused by' server.log | head -80 || true
           grep -q 'Done (' server.log
           ! grep -E '(ERROR|Exception).*katana|Couldn.t (parse|load).*katana' server.log
+      - name: Client test with screenshots
+        run: timeout 900 xvfb-run -a gradle runClientGameTest --no-daemon
+      - name: Print screenshots to log
+        if: always()
+        run: |
+          sudo apt-get install -y -qq imagemagick > /dev/null 2>&1 || true
+          for f in $(find build/run -path '*screenshots*' -name '*.png' | sort); do
+            convert "$f" -resize 640x -quality 80 /tmp/s.jpg
+            echo "SHOT $(basename $f .png) $(base64 -w0 /tmp/s.jpg)"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots, path: 'build/run/**/screenshots/*.png' }

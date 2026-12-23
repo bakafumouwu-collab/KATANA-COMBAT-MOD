@@ -22,6 +22,16 @@ dependencies {
     modImplementation "software.bernie.geckolib:geckolib-fabric-${project.minecraft_version}:${project.geckolib_version}"
 }
 
+// отдельный набор исходников для проверки в настоящей игре; в JAR мода не попадает
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'katana_combat_test'
+        enableGameTests = false
+        eula = true
+    }
+}
+
 processResources {
     inputs.property "version", project.version
     filesMatching("fabric.mod.json") { expand "version": project.version }

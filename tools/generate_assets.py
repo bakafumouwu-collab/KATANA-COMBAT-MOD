@@ -198,6 +198,12 @@ def build(style):
     write(A / f"models/item/{NAME}_sheathed.json", {
         "textures": {"t": tref, "particle": tref}, "display": display(8 + SHEATHED_DY),
         "elements": [vanilla_el(c) for c in handle + guard + sheath]})
+    # для пояса игрока: пустые ножны (катана в руке) и катана в ножнах
+    write(A / f"models/item/{NAME}_scabbard.json", {
+        "textures": {"t": tref, "particle": tref}, "elements": [vanilla_el(c) for c in sheath]})
+    for suffix, model in (("worn", "sheathed"), ("scabbard", "scabbard")):
+        write(A / f"items/{NAME}_{suffix}.json", {"model": {
+            "type": "minecraft:model", "model": f"katana_combat:item/{NAME}_{model}"}})
     write(A / f"models/item/{NAME}_base.json", {
         "textures": {"particle": tref}, "display": display(8)})
     write(A / f"items/{NAME}.json", {"model": {
