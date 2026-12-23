@@ -179,7 +179,7 @@ def build(style):
             if left:  # игра сама зеркалит левую руку
                 out[name.replace("right", "left")] = out[name]
         put("thirdperson_righthand", [-10, -90, 0], 0.85, GRIP_Y, (0, -1.9, 1.55), True)
-        put("firstperson_righthand", [20, -90, 0], 0.68, GRIP_Y, (1.13, -1.3, -0.52), True)
+        put("firstperson_righthand", [10, -90, 0], 0.5, GRIP_Y, (0.0, 1.2, -1.2), True)
         put("gui", [0, 0, -45], 0.48, 16, (0, 0, 0))
         put("fixed", [0, 0, -45], 0.55, 16, (0, 0, 0))
         put("ground", [0, 0, 90], 0.5, 16, (0, 2, 0))

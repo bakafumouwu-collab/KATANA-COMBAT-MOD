@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.client.CameraType;
+import org.lwjgl.glfw.GLFW;
 
 /** Запускает настоящую игру и снимает катану и ножны. */
 public class KatanaClientTest implements FabricClientGameTest {
@@ -12,17 +13,39 @@ public class KatanaClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
             world.getClientWorld().waitForChunksRender();
             world.getServer().runCommand("time set noon");
+            look(context, world, 0, 10);
 
-            // катана на панели, но не в руке: на поясе катана в ножнах
+            // катана на панели, но не в руке: на поясе катана в ножнах. Камера сбоку-сзади
             world.getServer().runCommand("item replace entity @a hotbar.1 with katana_combat:samurai_katana");
-            shot(context, "worn", CameraType.THIRD_PERSON_BACK);
+            look(context, world, 50, 10);
+            shot(context, "1_worn_side", CameraType.THIRD_PERSON_BACK);
 
-            // обнажённая катана в руке: на поясе пустые ножны
-            world.getServer().runCommand("item replace entity @a hotbar.0 with katana_combat:samurai_katana[katana_combat:drawn=true]");
-            shot(context, "drawn_back", CameraType.THIRD_PERSON_BACK);
-            shot(context, "drawn_front", CameraType.THIRD_PERSON_FRONT);
-            shot(context, "drawn_first", CameraType.FIRST_PERSON);
+            // достаём клавишей R: проверяется и клавиша, и сетевой пакет
+            look(context, world, 0, 10);
+            world.getServer().runCommand("item replace entity @a hotbar.0 with katana_combat:samurai_katana");
+            context.waitTicks(10);
+            context.getInput().pressKey(GLFW.GLFW_KEY_R);
+            context.waitTicks(20);
+            shot(context, "2_drawn_first", CameraType.FIRST_PERSON);
+            look(context, world, 50, 10);
+            shot(context, "3_drawn_side", CameraType.THIRD_PERSON_BACK);
+            look(context, world, -45, 10);
+            shot(context, "4_drawn_front", CameraType.THIRD_PERSON_FRONT);
+
+            // меню кузницы правой кнопкой
+            context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
+            look(context, world, 0, 45);
+            world.getServer().runCommand("execute at @p run setblock ~ ~ ~1 katana_combat:basic_forge");
+            context.waitTicks(20);
+            context.getInput().pressKey(options -> options.keyUse);
+            context.waitTicks(30);
+            context.takeScreenshot("5_forge_menu");
         }
+    }
+
+    private static void look(ClientGameTestContext context, TestSingleplayerContext world, int yaw, int pitch) {
+        world.getServer().runCommand("execute as @a at @s run tp @s ~ ~ ~ " + yaw + " " + pitch);
+        context.waitTicks(10);
     }
 
     private static void shot(ClientGameTestContext context, String name, CameraType camera) {
