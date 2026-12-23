@@ -28,7 +28,7 @@ STEEL, GOLD, RED, DARK = [128, 128], [192, 0], [128, 0], [0, 128]
 for b in bones:
     if b["name"] == "sword_hand_anchor":
         b["cubes"] = [cube(-6.5, 12.5, -2, 1, 1, 6, RED), cube(-7.5, 11.5, -3, 3, 3, 1, GOLD),
-                      cube(-6.5, 12, -20, 1, 2, 17, [128, 64])]
+                      cube(-6.5, 12, -20, 1, 2, 17, STEEL)]
     if b["name"] == "scabbard_anchor":
         b["cubes"] = [cube(4.6, 13, -4, 1, 2, 17, [64, 0]), cube(4.4, 12.7, -4.5, 2, 3, 1, GOLD)]
 write(A / "geckolib/models/entity/fallen_samurai.geo.json", geo)
