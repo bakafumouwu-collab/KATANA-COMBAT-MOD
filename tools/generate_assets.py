@@ -154,7 +154,7 @@ def build(style):
             "bones": [bone("root"), bone("katana", "root"),
                       bone("handle", "katana", cubes=handle), bone("guard", "katana", cubes=guard),
                       bone("blade", "katana", cubes=blade),
-                      bone("sheath", "root", cubes=sheath), bone("slash_trail", "root", cubes=trail)]}]})
+                      bone("sheath", "root", cubes=sheath), bone("slash_trail", "root")]}]})
 
     # ---------- катана в ножнах (обычная модель Minecraft) и настройки показа в руке ----------
     def rot(deg, v):

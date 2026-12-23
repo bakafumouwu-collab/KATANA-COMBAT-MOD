@@ -32,6 +32,15 @@ public class KatanaClientTest implements FabricClientGameTest {
             look(context, world, -45, 10);
             shot(context, "4_drawn_front", CameraType.THIRD_PERSON_FRONT);
 
+            // удар левой кнопкой: след должен быть только сейчас
+            look(context, world, 0, 10);
+            context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
+            context.waitTicks(20);
+            context.getInput().pressKey(options -> options.keyAttack);
+            context.waitTicks(3);
+            context.takeScreenshot("5_slash");
+            context.waitTicks(40);
+
             // меню кузницы правой кнопкой
             context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
             look(context, world, 0, 45);
@@ -39,7 +48,7 @@ public class KatanaClientTest implements FabricClientGameTest {
             context.waitTicks(20);
             context.getInput().pressKey(options -> options.keyUse);
             context.waitTicks(30);
-            context.takeScreenshot("5_forge_menu");
+            context.takeScreenshot("6_forge_menu");
         }
     }
 
