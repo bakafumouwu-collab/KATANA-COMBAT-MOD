@@ -12,3 +12,15 @@ jobs:
       - run: gradle build --stacktrace
       - uses: actions/upload-artifact@v4
         with: { name: katana-combat-jar, path: build/libs/*.jar }
+      - name: Smoke test (dedicated server)
+        run: |
+          mkdir -p run && echo eula=true > run/eula.txt
+          gradle runServer --no-daemon > server.log 2>&1 &
+          for i in $(seq 1 90); do
+            grep -qE 'Done \(|BUILD FAILED|Crash report' server.log && break
+            sleep 5
+          done
+          sleep 5
+          grep -E 'Done \(|Katana|katana|ERROR|Exception|Caused by' server.log | head -80 || true
+          grep -q 'Done (' server.log
+          ! grep -E '(ERROR|Exception).*katana|Couldn.t (parse|load).*katana' server.log
